@@ -1,0 +1,37 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+configurations.configureEach {
+    resolutionStrategy.cacheChangingModulesFor 0, 'seconds'
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        url "https://jitpack.io"
+    }
+}
+
+dependencies {
+    implementation('com.github.KaptainWutax:SEED:master-SNAPSHOT') {
+        changing = true
+        transitive = false
+    }
+    implementation('com.github.KaptainWutax:BiomeUtils:1.0.0') { changing = true; transitive = false }
+    implementation('com.github.KaptainWutax:FeatureUtils:1.0.0') { changing = true; transitive = false }
+    implementation('com.github.KaptainWutax:TerrainUtils:1.0.0') { changing = true; transitive = false }
+    implementation ('com.github.KaptainWutax:MCUtils:-SNAPSHOT') { changing = true; transitive = false }
+    implementation('com.github.KaptainWutax:NoiseUtils:1.0.0') { changing = true; transitive = false }
+    implementation('com.github.KaptainWutax:MathUtils:-SNAPSHOT') { changing = true; transitive = false }
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
