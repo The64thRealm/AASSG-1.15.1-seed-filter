@@ -16,17 +16,21 @@ repositories {
     }
 }
 
-dependencies {
-    implementation('com.github.KaptainWutax:SEED:master-SNAPSHOT') {
-        changing = true
-        transitive = false
+configurations.all {
+    resolutionStrategy {
+        force 'com.github.KaptainWutax:MCUtils:-SNAPSHOT'
+        force 'com.github.KaptainWutax:BiomeUtils:1.0.0'
     }
-    implementation('com.github.KaptainWutax:BiomeUtils:1.0.0') { changing = true; transitive = false }
-    implementation('com.github.KaptainWutax:FeatureUtils:1.0.0') { changing = true; transitive = false }
-    implementation('com.github.KaptainWutax:TerrainUtils:1.0.0') { changing = true; transitive = false }
-    implementation ('com.github.KaptainWutax:MCUtils:-SNAPSHOT') { changing = true; transitive = false }
-    implementation('com.github.KaptainWutax:NoiseUtils:1.0.0') { changing = true; transitive = false }
-    implementation('com.github.KaptainWutax:MathUtils:-SNAPSHOT') { changing = true; transitive = false }
+}
+
+dependencies {
+    implementation('com.github.KaptainWutax:SEED:master-SNAPSHOT') { changing = true }
+    implementation('com.github.KaptainWutax:BiomeUtils:1.0.0') { changing = true }
+    implementation('com.github.KaptainWutax:FeatureUtils:1.0.0') { changing = true }
+    implementation('com.github.KaptainWutax:TerrainUtils:1.0.0') { changing = true }
+    implementation ('com.github.KaptainWutax:MCUtils:-SNAPSHOT') { changing = true }
+    implementation('com.github.KaptainWutax:NoiseUtils:1.0.0') { changing = true }
+    implementation('com.github.KaptainWutax:MathUtils:-SNAPSHOT') { changing = true }
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
